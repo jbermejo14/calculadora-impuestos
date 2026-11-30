@@ -29,3 +29,15 @@ export function absoluteUrl(path: string): string {
 export function assetPath(path: string): string {
   return `${BASE_PATH}${siteRoutePart(path)}`;
 }
+
+const OG_IMAGE_PATH = '/brand/ododex-og.png';
+const OG_IMAGE_WIDTH = 1200;
+const OG_IMAGE_HEIGHT = 630;
+
+/**
+ * Imagen Open Graph de la sección (1200 × 630), con URL absoluta. Next sustituye el `openGraph`
+ * del layout por el de cada página, así que toda página que declare `openGraph` debe incluirla.
+ */
+export function defaultOgImage(alt: string) {
+  return { url: absoluteUrl(OG_IMAGE_PATH), width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt };
+}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getIEDMTData } from '@/lib/iedmt';
-import { absoluteUrl, SITE_NAME } from '@/lib/site';
+import { absoluteUrl, defaultOgImage, SITE_NAME } from '@/lib/site';
 import { descriptionMatriculacionTerritorio, titleMatriculacionTerritorio } from '@/lib/seo';
 import { AdSlot } from '@/components/AdSlot';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -50,7 +50,8 @@ export async function generateMetadata({
       url: canonical,
       type: 'website',
       locale: 'es_ES',
-      siteName: SITE_NAME
+      siteName: SITE_NAME,
+      images: [defaultOgImage(title)]
     }
   };
 }

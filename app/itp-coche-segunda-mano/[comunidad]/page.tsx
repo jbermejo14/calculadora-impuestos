@@ -11,7 +11,7 @@ import {
 } from '@/lib/itp';
 import { getTasaTransferencia } from '@/lib/fees';
 import { etiquetaVerificacion } from '@/lib/verification';
-import { absoluteUrl, SITE_NAME } from '@/lib/site';
+import { absoluteUrl, defaultOgImage, SITE_NAME } from '@/lib/site';
 import { descriptionItpComunidad, titleItpComunidad } from '@/lib/seo';
 import { AdSlot } from '@/components/AdSlot';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -58,7 +58,8 @@ export async function generateMetadata({
         url: canonical,
         type: 'website',
         locale: 'es_ES',
-        siteName: SITE_NAME
+        siteName: SITE_NAME,
+        images: [defaultOgImage(title)]
       }
     };
   } catch {

@@ -92,7 +92,12 @@ test('Verificación de rutas estáticas, slugs, 404 y sitemap sin red', async (t
     assert.ok(reviewCard.includes("'/es/llamadas-revision'"), 'La tarjeta debe enlazar a /es/llamadas-revision');
     assert.ok(!reviewCard.includes('next/link'), 'El enlace a otra sección del dominio no usa next/link');
 
-    assert.ok(layout.includes('/brand/ododex-og.png'), 'El layout debe declarar la imagen OG');
+    const site = read('lib', 'site.ts');
+    assert.ok(site.includes('/brand/ododex-og.png'), 'lib/site.ts debe declarar la imagen OG');
+    assert.ok(layout.includes('defaultOgImage('), 'El layout debe usar la imagen OG');
+    for (const [name, page] of [['ITP', itpPage], ['guía', guiaPage], ['matriculación', read('app', 'impuesto-matriculacion', '[territorio]', 'page.tsx')]]) {
+      assert.ok(page.includes('images: [defaultOgImage('), `La página de ${name} debe declarar la imagen OG en su openGraph`);
+    }
     assert.ok(layout.includes('summary_large_image'), 'El layout debe declarar twitter summary_large_image');
   });
 

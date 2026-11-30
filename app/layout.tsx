@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AdSenseScript, getAdSenseClient } from '@/components/AdSenseScript';
 import { getNetworkSections } from '@/lib/network';
-import { absoluteUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
+import { absoluteUrl, defaultOgImage, getSiteUrl, SITE_NAME } from '@/lib/site';
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/seo';
 
 const inter = Inter({
@@ -44,9 +44,7 @@ const THEME_SCRIPT = `
 `;
 
 const homeUrl = absoluteUrl('/');
-const OG_IMAGE_WIDTH = 1200;
-const OG_IMAGE_HEIGHT = 630;
-const ogImageUrl = absoluteUrl('/brand/ododex-og.png');
+const ogImage = defaultOgImage(HOME_TITLE);
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -82,11 +80,11 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [{ url: ogImageUrl, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: HOME_TITLE }]
+    images: [ogImage]
   },
   twitter: {
     card: 'summary_large_image',
-    images: [ogImageUrl]
+    images: [ogImage.url]
   }
 };
 
