@@ -7,8 +7,10 @@ import guias2026 from '@/data/2026/guias.json';
 // Con `output: 'export'` el sitemap debe declararse estático para generarse en el build.
 export const dynamic = 'force-static';
 
+const SITEMAP_LAST_MODIFIED = new Date('2026-12-13T00:00:00Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const now = SITEMAP_LAST_MODIFIED;
 
   // 1. Home
   const routes: MetadataRoute.Sitemap = [

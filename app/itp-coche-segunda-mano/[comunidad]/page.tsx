@@ -287,6 +287,13 @@ export default async function ComunidadPage({
       <div className="mb-8">
         <h2 className="text-xl font-bold mb-3">Calcula el ITP de tu coche en {com.nombre}</h2>
         <CalculadoraTransferencia initialComunidad={com.slug} />
+        <p className="text-sm text-muted mt-3">
+          ¿Necesitas saber cuánto vale tu vehículo según las tablas oficiales de Hacienda?{' '}
+          <a href="/es/valor-venal" className="font-semibold text-accent underline">
+            Consulta el valor venal oficial BOE 2026
+          </a>
+          .
+        </p>
       </div>
 
       <FaqSection

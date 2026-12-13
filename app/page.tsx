@@ -20,6 +20,9 @@ export default function HomePage() {
           Simulador del <strong>Impuesto de Matriculación (IEDMT)</strong> y del{' '}
           <strong>Impuesto de Transmisiones Patrimoniales (ITP)</strong> para compraventas de segunda mano con tasas DGT actualizadas.
         </p>
+        <p className="text-xs text-muted mt-2">
+          Última revisión normativa: diciembre de 2026 (tablas Hacienda 2026 y tipos autonómicos ITP).
+        </p>
       </div>
 
       <HomeTabs comunidades={comunidades} />

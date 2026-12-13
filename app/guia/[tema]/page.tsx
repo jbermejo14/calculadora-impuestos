@@ -229,10 +229,13 @@ export default async function GuiaTemaPage({
               </table>
             </div>
 
-            <div className="pt-4 border-t border-line">
+            <div className="pt-4 border-t border-line flex flex-wrap gap-3">
               <Link href="/#transferencia" className="btn btn-secondary">
-                Calcular valor venal de tu coche →
+                Calcular ITP de transferencia →
               </Link>
+              <a href="/es/valor-venal" className="btn btn-primary">
+                Consultar valor venal oficial (BOE 2026) →
+              </a>
             </div>
           </div>
         )}
